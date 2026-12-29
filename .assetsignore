@@ -1,0 +1,12 @@
+.git
+.git/**
+.github
+.github/**
+.gitignore
+.nojekyll
+tests
+tests/**
+README.md
+README.tr.md
+SECURITY.md
+LICENSE

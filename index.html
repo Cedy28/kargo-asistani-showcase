@@ -1,0 +1,1021 @@
+<!doctype html>
+<html lang="tr" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Kargo Asistanı — Fişi kamerayla okut. En kısa rotayı çiz. Tek dokunuşla teslim et. Saha kuryeleri ve kargo şirketleri için akıllı teslimat asistanı.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:url" content="https://kargo-asistani-showcase.cedy28.workers.dev/">
+  <link rel="canonical" href="https://kargo-asistani-showcase.cedy28.workers.dev/">
+  <meta property="og:title" content="Kargo Asistanı — Saha artık cebinde.">
+  <meta property="og:description" content="Kağıt teslimat fişlerini Gemini OCR ile saniyeler içinde okut, 6 sağlayıcılı doğrulama ile haritaya pinle, 2-Opt ile en kısa rotayı çiz. 300/300 otomatik test ile sahaya hazır.">
+  <meta property="og:image" content="https://kargo-asistani-showcase.cedy28.workers.dev/assets/og-preview.png">
+  <meta property="og:image:width" content="2400">
+  <meta property="og:image:height" content="1260">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Kargo Asistanı — Saha artık cebinde.">
+  <meta name="twitter:description" content="Fişi kamerayla okut. En kısa rotayı çiz. Tek dokunuşla teslim et.">
+  <meta name="twitter:image" content="https://kargo-asistani-showcase.cedy28.workers.dev/assets/og-preview.png">
+  <title>Kargo Asistanı — Saha artık cebinde.</title>
+  <link rel="icon" href="assets/app-icon.jpg">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#hero">İçeriğe geç</a>
+
+  <!-- Crisp Inline SVG Icon Sprite -->
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <symbol id="i-moon" viewBox="0 0 20 20"><path fill="currentColor" stroke="none" d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"/></symbol>
+      <symbol id="i-sun" viewBox="0 0 24 24"><path d="M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
+      <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 8h16M4 16h16"/></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12" stroke-width="2.5"/></symbol>
+      <symbol id="i-box" viewBox="0 0 24 24"><path d="M16.5 9.4l-9-5.19"/><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></symbol>
+      <symbol id="i-chev-l" viewBox="0 0 24 24"><path d="m14.5 6-6 6 6 6"/></symbol>
+      <symbol id="i-chev-r" viewBox="0 0 24 24"><path d="m9.5 6 6 6-6 6"/></symbol>
+      <symbol id="i-chev-dn-line" viewBox="0 0 20 20"><path d="M5.5 7.5 10 12l4.5-4.5" stroke-width="2.2"/></symbol>
+      <symbol id="i-sort" viewBox="0 0 20 20"><path d="M6.5 15.5V4.5M6.5 4.5L3.5 7.5M6.5 4.5L9.5 7.5" stroke-width="2"/><path d="M13.5 4.5v11m0 0l-3-3m3 3l3-3" stroke-width="2"/></symbol>
+      <symbol id="i-sliders" viewBox="0 0 20 20"><path d="M3.5 5.5h13M3.5 10h13M3.5 14.5h13" stroke-width="1.8"/><circle cx="7.5" cy="5.5" r="1.6" fill="var(--ka-pill, #e9e9ee)" stroke="currentColor" stroke-width="1.8"/><circle cx="13" cy="10" r="1.6" fill="var(--ka-pill, #e9e9ee)" stroke="currentColor" stroke-width="1.8"/><circle cx="9.5" cy="14.5" r="1.6" fill="var(--ka-pill, #e9e9ee)" stroke="currentColor" stroke-width="1.8"/></symbol>
+      <symbol id="i-search" viewBox="0 0 20 20"><circle cx="8.5" cy="8.5" r="5.5" stroke-width="2"/><line x1="13" y1="13" x2="17" y2="17" stroke-width="2"/></symbol>
+      <symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" stroke-width="2"/><polygon fill="currentColor" stroke="none" points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></symbol>
+      <symbol id="i-gps" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6.5" stroke-width="2.1"/><circle cx="12" cy="12" r="2" fill="currentColor" stroke="none"/><line x1="12" y1="2" x2="12" y2="5.5" stroke-width="2.1"/><line x1="12" y1="18.5" x2="12" y2="22" stroke-width="2.1"/><line x1="2" y1="12" x2="5.5" y2="12" stroke-width="2.1"/><line x1="18.5" y1="12" x2="22" y2="12" stroke-width="2.1"/></symbol>
+      <symbol id="i-route" viewBox="0 0 24 24"><circle cx="6" cy="18" r="2.5" stroke-width="2.1"/><circle cx="18" cy="6" r="2.5" stroke-width="2.1"/><path d="M8.5 16.5 C 12 14, 12 10, 15.5 7.5" stroke-dasharray="3.2 2.8" stroke-width="2.1"/></symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19" stroke-width="2.4"/><line x1="5" y1="12" x2="19" y2="12" stroke-width="2.4"/></symbol>
+      <symbol id="i-minus" viewBox="0 0 20 20"><line x1="4" y1="10" x2="16" y2="10" stroke-width="2.1"/></symbol>
+      <symbol id="i-call" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M6.62 10.79a15.25 15.25 0 006.59 6.59l2.2-2.2a1.05 1.05 0 011.06-.24c1.14.38 2.36.58 3.63.58a1 1 0 011 1V20a1 1 0 01-1 1C10.5 21 3 13.5 3 4a1 1 0 011-1h3.48a1 1 0 011 1c0 1.27.2 2.49.58 3.63a1.05 1.05 0 01-.24 1.06l-2.2 2.1z"/></symbol>
+      <symbol id="i-msg" viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-12.5 7.5L3 20.5l1.7-5A8.5 8.5 0 1 1 21 11.5Z"/></symbol>
+      <symbol id="i-navi" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M20.6 3.4L3.9 10.6c-.8.35-.75 1.52.08 1.8l6.25 2.08 2.08 6.25c.28.83 1.45.88 1.8.08L21.3 4.1c.26-.6-.15-1.01-.7-.7z"/></symbol>
+      <symbol id="i-offline" viewBox="0 0 24 24"><path d="M3 3l18 18M6.5 9.5q5.5-3.5 12.5 1M9.5 14.5q2.5-1.5 5 0M12 20h.01"/></symbol>
+      <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M6.5 18.5a4.5 4.5 0 0 1-.4-9A6.5 6.5 0 0 1 18.7 11a3.8 3.8 0 0 1-.2 7.5Z"/><path d="M12 15.5V9.5m0 0-2.5 2.5M12 9.5l2.5 2.5"/></symbol>
+      <symbol id="i-reset" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1.5 6.8M4 4v6h6"/></symbol>
+      <symbol id="i-shuffle" viewBox="0 0 24 24"><path d="M3 6h3c6 0 6 12 12 12h3m-3-3 3 3-3 3M3 18h3q2 0 4-3m4-6q2-3 4-3h3m-3-3 3 3-3 3"/></symbol>
+      <symbol id="i-tap" viewBox="0 0 24 24"><path d="M9 11V6a2 2 0 0 1 4 0v5l4.5 1a3 3 0 0 1 2.2 3.8l-1.2 5.2H9l-5.5-7.2a1.8 1.8 0 0 1 2.7-2.2L9 14"/></symbol>
+      <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2.5"/><path d="M8.5 10V7.5a3.5 3.5 0 0 1 7 0V10"/></symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 1.8"/></symbol>
+      <symbol id="i-fuel" viewBox="0 0 24 24"><path d="M4 21h11M6 21V5a2 2 0 0 1 2-2h5a2 2 0 0 1 2 2v16M6 10h9M15 13h2a2 2 0 0 1 2 2v2a1.5 1.5 0 0 0 3 0V9l-3.5-3.5"/></symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+      <symbol id="i-chev-u" viewBox="0 0 12 12"><path fill="currentColor" stroke="none" d="M6 2.5L10.5 8.5H1.5L6 2.5Z"/></symbol>
+      <symbol id="i-chev-d" viewBox="0 0 12 12"><path fill="currentColor" stroke="none" d="M6 9.5L1.5 3.5H10.5L6 9.5Z"/></symbol>
+      <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></symbol>
+      <symbol id="i-info-fill" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8.5" fill="#007AFF" stroke="none"/><rect x="9.1" y="8.8" width="1.8" height="5.6" rx="0.9" fill="#ffffff" stroke="none"/><circle cx="10" cy="6.4" r="1.05" fill="#ffffff" stroke="none"/></symbol>
+      <symbol id="i-warn-tri" viewBox="0 0 20 20"><path fill="#F59E0B" stroke="none" fill-rule="evenodd" clip-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-6a1 1 0 00-1 1v3a1 1 0 002 0V8a1 1 0 00-1-1z"/></symbol>
+      <symbol id="i-unreach-sq" viewBox="0 0 20 20"><rect x="2" y="2" width="16" height="16" rx="4" fill="#EF4444" stroke="none"/><path d="M6.8 6.8l6.4 6.4M13.2 6.8l-6.4 6.4" stroke="#fff" stroke-width="2.1" fill="none"/></symbol>
+      <symbol id="i-done-sq" viewBox="0 0 20 20"><rect x="2" y="2" width="16" height="16" rx="4" fill="#34C759" stroke="none"/><path d="M6 10.5l2.5 2.5L14 7.5" stroke="#fff" stroke-width="2.2" fill="none"/></symbol>
+      <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.82 14.01c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.83-.11-.42-.14-.97-.32-1.67-.62-2.94-1.27-4.86-4.23-5.01-4.43-.15-.2-1.2-1.59-1.2-3.04 0-1.45.76-2.16 1.03-2.46.27-.3.59-.37.79-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.24.59.84 2.04.91 2.19.07.15.12.32.02.52-.1.2-.15.32-.3.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.61.17.3.76 1.25 1.63 2.03 1.12 1 2.06 1.31 2.36 1.46.3.15.47.12.64-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.97.3.15.49.22.57.35.07.12.07.72-.17 1.4z"/></symbol>
+      <symbol id="i-pin" viewBox="0 0 24 24"><path d="M19 10c0 5-7 11-7 11s-7-6-7-11a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+      <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11 12 4l8 7v9a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1Z"/></symbol>
+      <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></symbol>
+      <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></symbol>
+      <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8h3l2-2.5h6L17 8h3a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2Z"/><circle cx="12" cy="14" r="3.5"/></symbol>
+      <symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z"/></symbol>
+    </defs>
+  </svg>
+
+  <!-- Ultra-Slim 48px Apple Glass Navbar -->
+  <header class="apple-nav" id="top-nav">
+    <div class="nav-wrap nav-inner">
+      <a class="brand" href="#hero">
+        <span class="brand-mark"><img src="assets/app-icon.jpg" width="31" height="31" alt=""></span>
+        <span class="brand-name">Kargo Asistanı</span>
+      </a>
+      <nav id="main-nav" aria-label="Ana menü">
+        <a href="#ozet" class="is-active">Genel Bakış</a>
+        <a href="#yenilikler">Öne Çıkanlar</a>
+        <a href="#hikaye">6 Adımda</a>
+        <a href="#bento">Teknoloji</a>
+        <a href="#panel">Şirketler</a>
+      </nav>
+      <div class="nav-actions">
+        <button type="button" class="nav-icon-btn" id="btn-theme-toggle" aria-label="Galeri temasını değiştir" aria-pressed="false">
+          <svg class="icon ico-moon" aria-hidden="true"><use href="#i-moon"/></svg>
+          <svg class="icon ico-sun" aria-hidden="true"><use href="#i-sun"/></svg>
+        </button>
+        <button type="button" class="pill-cta pill-cta-sm" id="btn-open-demo">Demo Talep Et</button>
+        <button type="button" class="nav-icon-btn" id="btn-mobile-menu" aria-label="Menü" aria-expanded="false" aria-controls="main-nav">
+          <svg class="icon ico-open" aria-hidden="true"><use href="#i-menu"/></svg>
+          <svg class="icon ico-close" aria-hidden="true"><use href="#i-close"/></svg>
+        </button>
+      </div>
+    </div>
+    <a href="https://github.com/Cedy28" target="_blank" rel="noopener noreferrer" class="nav-github-corner" aria-label="GitHub profili: Cedy28">
+      <svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>
+      <span>Cedy28</span>
+    </a>
+    <div class="scroll-progress-bar" aria-hidden="true"><div id="scroll-progress-fill"></div></div>
+  </header>
+
+  <main>
+    <!-- ================= CHAPTER 1: ELECTRIC-BLUE APPLE KEYNOTE 2-COL HERO ================= -->
+    <section id="hero" class="hero-keynote">
+      <div class="hero-rays" aria-hidden="true"></div>
+      <svg class="hero-map-bg" viewBox="0 0 1440 840" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <g class="hero-map-grid" stroke="rgba(15, 23, 42, 0.055)" stroke-width="1" fill="none">
+          <path d="M-40 160 L1480 40"/>
+          <path d="M-40 310 L1480 190"/>
+          <path d="M-40 480 L1480 350"/>
+          <path d="M-40 660 L1480 540"/>
+          <path d="M180 -20 L340 860"/>
+          <path d="M480 -20 L650 860"/>
+          <path d="M790 -20 L950 860"/>
+          <path d="M1110 -20 L1270 860"/>
+          <path d="M90 120 Q420 260 680 160 T1320 290"/>
+          <path d="M240 680 Q580 520 900 620 T1460 440"/>
+        </g>
+        <path class="hero-route-path" d="M120 620 C360 490 540 540 760 360 C960 200 1120 250 1320 140" fill="none" stroke="rgba(0, 113, 227, 0.34)" stroke-width="2" stroke-linecap="round"/>
+        <g>
+          <circle cx="120" cy="620" r="14" fill="rgba(0, 113, 227, 0.1)"/>
+          <circle cx="120" cy="620" r="4" fill="#0071e3"/>
+          <circle cx="760" cy="360" r="14" fill="rgba(16, 185, 129, 0.12)"/>
+          <circle cx="760" cy="360" r="4" fill="#10b981"/>
+          <circle cx="1320" cy="140" r="14" fill="rgba(59, 130, 246, 0.12)"/>
+          <circle cx="1320" cy="140" r="4" fill="#3b82f6"/>
+        </g>
+      </svg>
+      <div class="gallery-wrap hero-grid">
+        <div class="hero-copy">
+          <h1 class="hero-title">Teslimatın her adımı<br><span>kontrolünde.</span></h1>
+          <p class="hero-tagline">Fişleri saniyeler içinde tara, adresleri doğrula ve teslimat rotanı otomatik oluştur.</p>
+          <div class="hero-cta-row">
+            <button type="button" class="btn-white" id="btn-hero-demo" data-magnetic>Demoyu Dene <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+            <a href="#hikaye" class="btn-glass" data-magnetic>Nasıl Çalışır?</a>
+          </div>
+          <div class="hero-meta-line" aria-label="Öne çıkan özellikler">
+            <span><i aria-hidden="true">✓</i> Akıllı adres doğrulama</span>
+            <span><i aria-hidden="true">✓</i> Rota optimizasyonu</span>
+            <span><i aria-hidden="true">✓</i> Anlık takip</span>
+          </div>
+        </div>
+
+        <!-- Natural Titanium iPhone with Smooth 3D Machined Edges -->
+        <div class="hero-phone-col">
+          <div class="hero-phone-halo" aria-hidden="true"></div>
+          <div class="iphone-device iphone-hero" id="hero-iphone" data-app-theme="light">
+            <!-- Antenna band slits -->
+            <span class="ant-band a1" aria-hidden="true"></span>
+            <span class="ant-band a2" aria-hidden="true"></span>
+            <span class="ant-band a3" aria-hidden="true"></span>
+            <span class="ant-band a4" aria-hidden="true"></span>
+            <!-- Sculpted metallic side buttons -->
+            <span class="iphone-btn-side b1" aria-hidden="true"></span>
+            <span class="iphone-btn-side b2" aria-hidden="true"></span>
+            <span class="iphone-btn-side b3" aria-hidden="true"></span>
+            <span class="iphone-btn-power" aria-hidden="true"></span>
+
+            <div class="iphone-bezel">
+              <span class="iphone-speaker" aria-hidden="true"></span>
+              <div class="iphone-screen">
+                <div class="iphone-glare" aria-hidden="true"></div>
+
+                <!-- iOS Status Bar -->
+                <div class="ios-status">
+                  <span class="ios-time">10:45</span>
+                  <span class="ios-island" aria-hidden="true"><i class="ios-lens"></i></span>
+                  <span class="ios-indicators" aria-hidden="true">
+                    <span class="ios-bars"><i></i><i></i><i></i><i></i></span>
+                    <span class="ios-5g">5G</span>
+                    <span class="ios-bat"><span></span></span>
+                  </span>
+                </div>
+
+                <!-- Real Kargo Asistanı App Header -->
+                <div class="ka-header">
+                  <div class="ka-brand">
+                    <img src="assets/app-icon.jpg" width="32" height="32" alt="">
+                    <div>
+                      <strong>Kargo Asistanı</strong>
+                      <small id="ka-hero-counts">3 bekleyen • 0 teslim</small>
+                    </div>
+                  </div>
+                  <div class="ka-hdr-actions">
+                    <button type="button" class="ka-icon-pill" id="ka-btn-sort" title="En kısa rotaya sırala" aria-label="En kısa rotaya sırala"><svg class="icon"><use href="#i-sort"/></svg></button>
+                    <button type="button" class="ka-icon-pill" id="ka-btn-offline" title="Çevrimdışı görünümü dene" aria-label="Çevrimdışı görünümü dene" aria-pressed="false"><svg class="icon"><use href="#i-sliders"/></svg></button>
+                    <button type="button" class="ka-icon-pill" id="ka-btn-theme" title="Uygulama gece/gündüz modu" aria-label="Uygulama teması"><svg class="icon"><use href="#i-moon"/></svg></button>
+                  </div>
+                </div>
+
+                <!-- Real App Verified Green Banner -->
+                <button type="button" class="ka-verified-banner" id="ka-verified-banner" title="Konum ve teslimat detayını aç">
+                  <span class="ka-vb-ico" aria-hidden="true"><svg class="icon"><use href="#i-check"/></svg></span>
+                  <span class="ka-vb-text" id="ka-verified-text">Tüm aktif adresler doğrulandı</span>
+                  <svg class="icon ka-vb-chev" aria-hidden="true"><use href="#i-chev-r"/></svg>
+                </button>
+
+                <!-- High-Resolution Retina Apple Maps Style View -->
+                <div class="ka-map-area" id="ka-map-area">
+                  <svg class="ka-map-svg" viewBox="0 0 340 270" preserveAspectRatio="xMidYMid slice" aria-label="Kargo Asistanı canlı rota haritası">
+                    <defs>
+                      <filter id="pin-shadow" x="-40%" y="-40%" width="180%" height="180%">
+                        <feDropShadow dx="0" dy="3" stdDeviation="2.8" flood-color="#0b1f44" flood-opacity="0.34"/>
+                      </filter>
+                      <linearGradient id="sea-grad" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#8bd3f5"/>
+                        <stop offset="100%" stop-color="#69bbe8"/>
+                      </linearGradient>
+                    </defs>
+                    <rect width="340" height="270" fill="var(--ka-map-land)"/>
+                    <!-- Coastal Water Bay -->
+                    <path d="M-10 218 Q72 184 152 214 T350 198 L350 280 L-10 280Z" fill="url(#sea-grad)" opacity=".58"/>
+                    <path d="M-10 218 Q72 184 152 214 T350 198" fill="none" stroke="rgba(255,255,255,0.65)" stroke-width="2"/>
+                    <!-- Lush Parks + Walking Paths -->
+                    <g fill="var(--ka-map-park)">
+                      <path d="M-4 6 L82 0 L98 68 L-4 92Z"/>
+                      <path d="M238 14 L344 -4 L344 96 L256 112Z"/>
+                      <path d="M180 182 L272 162 L314 238 L206 258Z" opacity=".88"/>
+                    </g>
+                    <g fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="1.4" stroke-dasharray="3 3">
+                      <path d="M12 46 Q46 38 74 52"/>
+                      <path d="M266 56 Q298 44 330 62"/>
+                    </g>
+                    <!-- Architectural City Block Footprints -->
+                    <g class="ka-blocks">
+                      <rect x="20" y="138" width="24" height="18" rx="3" transform="rotate(-11 32 147)"/>
+                      <rect x="52" y="132" width="20" height="22" rx="3" transform="rotate(-11 62 143)"/>
+                      <rect x="112" y="48" width="28" height="18" rx="3" transform="rotate(-11 126 57)"/>
+                      <rect x="148" y="42" width="24" height="22" rx="3" transform="rotate(-11 160 53)"/>
+                      <rect x="122" y="124" width="22" height="26" rx="3" transform="rotate(-11 133 137)"/>
+                      <rect x="150" y="118" width="28" height="16" rx="3" transform="rotate(-11 164 126)"/>
+                      <rect x="218" y="116" width="26" height="22" rx="3" transform="rotate(-11 231 127)"/>
+                      <rect x="252" y="112" width="22" height="24" rx="3" transform="rotate(-11 263 124)"/>
+                      <rect x="284" y="122" width="24" height="20" rx="3" transform="rotate(-11 296 132)"/>
+                      <rect x="64" y="88" width="20" height="16" rx="3" transform="rotate(-11 74 96)"/>
+                    </g>
+                    <!-- Fine Neighborhood Streets -->
+                    <g stroke="var(--ka-road-sec)" stroke-width="2" opacity=".75">
+                      <path d="M-10 108 L350 38"/><path d="M-10 156 L350 86"/>
+                      <path d="M-10 184 L350 116"/>
+                      <path d="M38 -10 L114 276"/><path d="M126 -10 L204 276"/>
+                      <path d="M210 -10 L282 276"/><path d="M12 22 L292 188"/>
+                    </g>
+                    <!-- Secondary Roads with Soft Casing -->
+                    <g fill="none" stroke-linecap="round">
+                      <path d="M88 -12 L166 280" stroke="var(--ka-road-sec)" stroke-width="8.5" opacity=".55"/>
+                      <path d="M88 -12 L166 280" stroke="var(--ka-road-main)" stroke-width="6.5"/>
+                      <path d="M182 -10 L310 250" stroke="var(--ka-road-sec)" stroke-width="8.5" opacity=".55"/>
+                      <path d="M182 -10 L310 250" stroke="var(--ka-road-main)" stroke-width="6.5"/>
+                    </g>
+                    <!-- Arterial Boulevard with Golden Highway Core -->
+                    <g fill="none" stroke-linecap="round">
+                      <path d="M-12 136 L354 62" stroke="#d5b870" stroke-width="9.5" opacity=".5"/>
+                      <path d="M-12 136 L354 62" stroke="var(--ka-road-main)" stroke-width="7.5"/>
+                      <path d="M-12 136 L354 62" stroke="#f6d88a" stroke-width="3.6" opacity=".88"/>
+                    </g>
+                    <!-- Crisp Halo District Labels (KVKK-safe generic) -->
+                    <g class="ka-map-labels">
+                      <text x="16" y="126">Bulvar Cad.</text>
+                      <text x="172" y="34">Park 2. Etap</text>
+                      <text x="18" y="206">Sahil Yolu</text>
+                      <text x="236" y="142">Merkez</text>
+                      <text x="106" y="176">İstasyon</text>
+                    </g>
+                    <g id="ka-route-line-layer"></g>
+                    <g id="ka-pins-layer" filter="url(#pin-shadow)"></g>
+                  </svg>
+
+                  <button type="button" class="ka-map-fab-left is-active" id="ka-btn-route-opt" title="Rota çizgisini aç / kapat" aria-label="Rota çizgisini aç / kapat" aria-pressed="true">
+                    <svg class="icon"><use href="#i-route"/></svg>
+                  </button>
+                  <div class="ka-map-controls-right">
+                    <button type="button" id="ka-zoom-in" aria-label="Yakınlaştır"><svg class="icon"><use href="#i-plus"/></svg></button>
+                    <button type="button" id="ka-zoom-out" aria-label="Uzaklaştır"><svg class="icon"><use href="#i-minus"/></svg></button>
+                    <button type="button" id="ka-gps-center" aria-label="Konumuma odaklan"><svg class="icon"><use href="#i-gps"/></svg></button>
+                  </div>
+                  <div class="ka-map-callout" id="ka-map-callout">EK-2 - Ah*** Yıl***</div>
+                  <button type="button" class="ka-map-fab-add" id="ka-btn-add-order" title="Örnek fiş ekle" aria-label="Örnek fiş ekle">
+                    <svg class="icon"><use href="#i-plus"/></svg>
+                  </button>
+                  <span class="ka-offline-chip" id="ka-offline-chip" hidden><svg class="icon"><use href="#i-offline"/></svg> Çevrimdışı Vektör</span>
+                </div>
+
+                <!-- Real Apple Bottom Sheet Drawer -->
+                <div class="ka-sheet" id="ka-sheet">
+                  <div class="ka-grabber" aria-hidden="true"></div>
+                  <div class="ka-sheet-top">
+                    <div class="ka-sheet-title">
+                      <strong>Bekleyenler</strong>
+                      <span class="ka-count-pill" id="ka-sheet-count">3</span>
+                    </div>
+                    <div class="ka-seg-split" role="group" aria-label="Görünüm modu">
+                      <button type="button" class="is-active" data-ka-view="split">½ Böl</button>
+                      <button type="button" data-ka-view="list">Tam Liste</button>
+                    </div>
+                  </div>
+                  <div class="ka-pieces-sub" id="ka-sheet-pieces">Toplam 6 parça</div>
+
+                  <div class="ka-search-row">
+                    <div class="ka-search-box">
+                      <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
+                      <input type="text" id="ka-search-input" placeholder="İsim, ürün, adres ara..." aria-label="Gönderi ara">
+                    </div>
+                    <div class="ka-no-wrap">
+                      <button type="button" class="ka-no-btn" id="ka-btn-no-sort" title="Sıra numarasına git" aria-haspopup="menu" aria-expanded="false">
+                        <span id="ka-no-label">No</span>
+                        <svg class="icon" aria-hidden="true"><use href="#i-chev-dn-line"/></svg>
+                      </button>
+                      <div class="ka-no-menu" id="ka-no-menu" role="menu" hidden></div>
+                    </div>
+                    <button type="button" class="ka-near-btn" id="ka-btn-nearest">
+                      <svg class="icon" aria-hidden="true"><use href="#i-compass"/></svg> Yakından
+                    </button>
+                  </div>
+
+                  <div class="ka-filters" role="group" aria-label="Durum filtreleri">
+                    <button type="button" class="ka-filter is-active" data-ka-filter="pending" id="ka-tab-pending">Bekleyenler (3)</button>
+                    <button type="button" class="ka-filter" data-ka-filter="warning" id="ka-tab-warning"><svg class="icon ka-filter-ico" aria-hidden="true"><use href="#i-warn-tri"/></svg><span id="ka-tab-warning-text">Kontrol (0)</span></button>
+                    <button type="button" class="ka-filter" data-ka-filter="unreachable" id="ka-tab-unreach"><svg class="icon ka-filter-ico" aria-hidden="true"><use href="#i-unreach-sq"/></svg><span id="ka-tab-unreach-text">Teslim Edilemedi (0)</span></button>
+                    <button type="button" class="ka-filter ka-filter-done" data-ka-filter="delivered" id="ka-tab-done" aria-label="Teslim edilenler">
+                      <svg class="icon ka-filter-ico" aria-hidden="true"><use href="#i-done-sq"/></svg>
+                    </button>
+                  </div>
+
+                  <div class="ka-cards-list" id="ka-cards-list"></div>
+                </div>
+
+                <!-- In-Phone Modal Sheets -->
+                <div class="ka-modal-backdrop" id="ka-modal-backdrop" hidden>
+                  <!-- Sheet: Konum & Teslimat -->
+                  <div class="ka-modal-sheet" id="ka-sheet-location" hidden>
+                    <div class="ka-grabber" aria-hidden="true"></div>
+                    <div class="ka-ms-head">
+                      <strong id="ka-loc-title">Konum &amp; Teslimat · Ah*** Yıl***</strong>
+                      <button type="button" class="ka-ms-close" data-ka-close-modal aria-label="Kapat"><svg class="icon"><use href="#i-close"/></svg></button>
+                    </div>
+                    <div class="ka-ms-seg">
+                      <button type="button" class="is-active"><svg class="icon"><use href="#i-pin"/></svg> Konum Düzelt</button>
+                      <button type="button" id="ka-loc-tab-status">Durum / Sil</button>
+                    </div>
+                    <div class="ka-ms-green-box">
+                      <small>WhatsApp / Harita Konumu</small>
+                      <div class="ka-ms-link-row">
+                        <input type="text" value="https://maps.google.com/?q=41.0..." readonly aria-label="Harita linki">
+                        <button type="button" id="ka-btn-paste-link"><svg class="icon"><use href="#i-copy"/></svg> Yapıştır</button>
+                      </div>
+                      <button type="button" class="ka-ms-green-btn" id="ka-btn-move-pin">Konuma Taşı</button>
+                    </div>
+                    <div class="ka-ms-raw">
+                      <small id="ka-loc-raw-code">FİŞ (EK-2)</small>
+                      <span id="ka-loc-raw-addr">İstiklal Caddesi No: **, Beyoğlu, İstanbul</span>
+                    </div>
+                    <label class="ka-ms-textarea">
+                      <span>AI Düzenlenmiş Adres</span>
+                      <input type="text" id="ka-loc-clean-addr" value="İstiklal Caddesi No:**, Beyoğlu, İstanbul">
+                    </label>
+                    <div class="ka-ms-duo">
+                      <button type="button" id="ka-btn-search-addr">Adresten Ara</button>
+                      <button type="button" class="is-tint" id="ka-btn-pick-map">Haritadan Seç</button>
+                    </div>
+                    <button type="button" class="ka-ms-blue-btn" id="ka-btn-confirm-addr">Adresi Onayla</button>
+                  </div>
+
+                  <!-- Sheet: Yol Tarifi Başlat -->
+                  <div class="ka-modal-sheet" id="ka-sheet-navi" hidden>
+                    <div class="ka-grabber" aria-hidden="true"></div>
+                    <div class="ka-ms-head">
+                      <strong>Yol Tarifi Başlat</strong>
+                      <button type="button" class="ka-ms-close" data-ka-close-modal aria-label="Kapat"><svg class="icon"><use href="#i-close"/></svg></button>
+                    </div>
+                    <div class="ka-ms-order-box">
+                      <div><strong id="ka-navi-name">#1 · Ah*** Yıl***</strong><span id="ka-navi-code">Kod: EK-2</span></div>
+                      <small id="ka-navi-addr">İstiklal Caddesi No:**, Beyoğlu, İstanbul</small>
+                    </div>
+                    <button type="button" class="ka-ms-list-row" data-ka-navi="Yandex Navi">
+                      <span class="ka-row-ico is-amber"><svg class="icon"><use href="#i-navi"/></svg></span>
+                      <div><strong>Yandex Navi</strong><small>Uygulamada başlat</small></div>
+                      <svg class="icon ka-row-chev"><use href="#i-chev-r"/></svg>
+                    </button>
+                    <button type="button" class="ka-ms-list-row" data-ka-navi="Google Maps">
+                      <span class="ka-row-ico is-blue"><svg class="icon"><use href="#i-pin"/></svg></span>
+                      <div><strong>Google Maps</strong><small>Uygulamada başlat</small></div>
+                      <svg class="icon ka-row-chev"><use href="#i-chev-r"/></svg>
+                    </button>
+                    <div class="ka-ms-duo">
+                      <button type="button" data-ka-navi="Yandex Web"><svg class="icon"><use href="#i-globe"/></svg> Yandex Web</button>
+                      <button type="button" id="ka-btn-copy-addr"><svg class="icon"><use href="#i-copy"/></svg> Adresi Kopyala</button>
+                    </div>
+                    <div class="ka-ms-switch-row">
+                      <div><strong>Seçimimi hatırla</strong><small>Sonraki duraklarda tek tıkla başlat</small></div>
+                      <span class="ios-switch is-on" aria-hidden="true"><i></i></span>
+                    </div>
+                  </div>
+
+                  <!-- Sheet: Yeni Sipariş / Sayfa Ekle -->
+                  <div class="ka-modal-sheet" id="ka-sheet-add" hidden>
+                    <div class="ka-grabber" aria-hidden="true"></div>
+                    <div class="ka-ms-head">
+                      <strong>Yeni Sipariş / Sayfa Ekle</strong>
+                      <button type="button" class="ka-ms-close" data-ka-close-modal aria-label="Kapat"><svg class="icon"><use href="#i-close"/></svg></button>
+                    </div>
+                    <div class="ka-ms-seg ka-seg-4">
+                      <button type="button">Tekil Ekle</button>
+                      <button type="button" class="is-active">Fotoğraf</button>
+                      <button type="button">Harita</button>
+                      <button type="button">Sayfalar (1)</button>
+                    </div>
+                    <div class="ka-ms-info-card">
+                      <strong>Toplu / Ek Sayfa Fotoğrafı (AI OCR)</strong>
+                      <small>Galeriden 15–18 sayfa fotoğrafı birden seçebilirsiniz. Yükleme özeti sayfaları otomatik atlanır.</small>
+                      <div class="ka-ms-switch-row">
+                        <strong>Yüklemeden önce mevcut listeyi temizle</strong>
+                        <span class="ios-switch is-on" aria-hidden="true"><i></i></span>
+                      </div>
+                    </div>
+                    <button type="button" class="ka-ms-blue-btn" id="ka-btn-ai-scan-add"><svg class="icon"><use href="#i-camera"/></svg> Fotoğraf Seç ve AI ile Oku</button>
+                  </div>
+
+                  <!-- Sheet: Mesaj Gönder -->
+                  <div class="ka-modal-sheet" id="ka-sheet-msg" hidden>
+                    <div class="ka-grabber" aria-hidden="true"></div>
+                    <div class="ka-ms-head">
+                      <div><strong>Mesaj Gönder</strong><small id="ka-msg-name" class="ka-ms-sub">Ah*** Yıl***</small></div>
+                      <button type="button" class="ka-ms-close" data-ka-close-modal aria-label="Kapat"><svg class="icon"><use href="#i-close"/></svg></button>
+                    </div>
+                    <div class="ka-ms-seg">
+                      <button type="button" class="is-active is-wa"><svg class="icon"><use href="#i-wa"/></svg> WhatsApp</button>
+                      <button type="button"><svg class="icon"><use href="#i-msg"/></svg> SMS</button>
+                    </div>
+                    <span class="ka-ms-label">HAZIR ŞABLONLAR</span>
+                    <button type="button" class="ka-ms-list-row" data-ka-tpl="Konum Atar mısınız?">
+                      <span class="ka-row-ico is-green"><svg class="icon"><use href="#i-pin"/></svg></span>
+                      <div><strong>Konum Atar mısınız?</strong><small>Merhaba, siparişiniz teslimat için yolda. Müsaitseniz WhatsApp...</small></div>
+                      <svg class="icon ka-row-chev"><use href="#i-chev-r"/></svg>
+                    </button>
+                    <button type="button" class="ka-ms-list-row" data-ka-tpl="Adreste misiniz?">
+                      <span class="ka-row-ico is-blue"><svg class="icon"><use href="#i-home"/></svg></span>
+                      <div><strong>Adreste misiniz?</strong><small>Merhaba, siparişinizi getiriyoruz. Şu an adreste misiniz?</small></div>
+                      <svg class="icon ka-row-chev"><use href="#i-chev-r"/></svg>
+                    </button>
+                    <button type="button" class="ka-ms-list-row" data-ka-tpl="Size Ulaşamadık">
+                      <span class="ka-row-ico is-amber"><svg class="icon"><use href="#i-call"/></svg></span>
+                      <div><strong>Size Ulaşamadık</strong><small>Merhaba, siparişiniz için adresinize geldik / aradık ancak...</small></div>
+                      <svg class="icon ka-row-chev"><use href="#i-chev-r"/></svg>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- 6s Undo Bar inside iPhone -->
+                <div class="ka-undo-toast" id="ka-undo-toast" hidden>
+                  <span id="ka-undo-msg">Teslim edildi</span>
+                  <span class="ka-undo-sec" id="ka-undo-sec">6</span>
+                  <button type="button" id="ka-undo-btn">Geri Al</button>
+                  <div class="ka-undo-fill" id="ka-undo-fill"></div>
+                </div>
+
+                <div class="ios-home-bar" aria-hidden="true"></div>
+              </div>
+            </div>
+          </div>
+          <p class="hero-caption"><span class="hint-dot" aria-hidden="true"></span>Etkileşimli önizleme · Dokunup dene</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CHAPTER 2: GALLERY LIGHT HORIZONTAL CAROUSEL ================= -->
+    <section id="ozet" class="gallery-light chapter-space">
+      <div class="gallery-wrap carousel-header reveal">
+        <h2 class="section-headline">Kargo Asistanı’nı yakından tanı.</h2>
+      </div>
+      <div class="carousel-viewport">
+        <div class="carousel-track" id="apple-carousel" role="region" aria-label="Öne çıkan özellikler">
+          <article class="g-card card-dark">
+            <div class="g-card-copy">
+              <span class="g-label">Gemini OCR</span>
+              <h3>Kağıt fişi saniyede veriye çevir.</h3>
+            </div>
+            <div class="g-visual gv-ocr" aria-hidden="true">
+              <div class="gv-cam-box">
+                <div class="gv-laser"></div>
+                <div class="gv-paper">
+                  <b>Örnek Fiş · 2/5</b>
+                  <span>Örnek Mah. 104. Sok.</span>
+                  <span>No:12 · 2 ADET</span>
+                </div>
+                <div class="gv-ocr-tag">Format A / B</div>
+              </div>
+            </div>
+          </article>
+
+          <article class="g-card card-blue">
+            <div class="g-card-copy">
+              <span class="g-label">2-Opt Rota Motoru</span>
+              <h3>Geri dönüşleri haritadan sil.</h3>
+            </div>
+            <div class="g-visual gv-route" aria-hidden="true">
+              <svg viewBox="0 0 300 260" class="gv-route-svg">
+                <path d="M-10 190 L310 60 M60 -10 L130 270 M210 -10 L270 270" stroke="rgba(255,255,255,.16)" stroke-width="10"/>
+                <path d="M40 205 L245 75 L95 70 L235 195" fill="none" stroke="rgba(255,255,255,.32)" stroke-width="3" stroke-dasharray="6 6"/>
+                <path d="M40 205 L95 70 L245 75 L235 195" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="40" cy="205" r="9" fill="#fff"/>
+                <g transform="translate(95 70)"><circle r="15" fill="#34c759" stroke="#fff" stroke-width="2.5"/><text y="4" text-anchor="middle" fill="#fff" font-size="9.5" font-weight="800">1/4</text></g>
+                <g transform="translate(245 75)"><circle r="15" fill="#ff9500" stroke="#fff" stroke-width="2.5"/><text y="4" text-anchor="middle" fill="#fff" font-size="9.5" font-weight="800">2/5</text></g>
+                <g transform="translate(235 195)"><circle r="15" fill="#ff3b30" stroke="#fff" stroke-width="2.5"/><text y="4" text-anchor="middle" fill="#fff" font-size="9.5" font-weight="800">2/6</text></g>
+              </svg>
+            </div>
+          </article>
+
+          <article class="g-card card-obsidian">
+            <div class="g-card-copy">
+              <span class="g-label">Kapı No Kapısı</span>
+              <h3>Yanlış binayı yola çıkmadan reddet.</h3>
+            </div>
+            <div class="g-visual gv-door" aria-hidden="true">
+              <div class="gv-door-pill is-ok"><span>✓</span><div><b>No: 12/A ≡ 012 A</b><small>building_verified</small></div></div>
+              <div class="gv-door-pill is-no"><span>✕</span><div><b>No: 12 ≠ No: 120</b><small>reject_wrong_building</small></div></div>
+              <div class="gv-door-providers"><span>Yandex</span><span>Google</span><span>TomTom</span><span>ArcGIS</span><span>Photon</span><span>OSM</span></div>
+            </div>
+          </article>
+
+          <article class="g-card card-slate">
+            <div class="g-card-copy">
+              <span class="g-label">Çevrimdışı Güç</span>
+              <h3>İnternet kesilse de vardiya durmaz.</h3>
+            </div>
+            <div class="g-visual gv-offline" aria-hidden="true">
+              <svg viewBox="0 0 300 200" class="gv-off-map">
+                <rect width="300" height="200" rx="18" fill="#1d222c"/>
+                <g stroke="#2f3746" stroke-width="6">
+                  <path d="M-10 130 L310 50"/><path d="M70 -10 L130 210"/><path d="M190 -10 L250 210"/>
+                </g>
+                <path d="M56 138 L138 92 L222 108" fill="none" stroke="#9aa7bd" stroke-width="4" stroke-dasharray="6 5"/>
+                <circle cx="56" cy="138" r="8" fill="#fff"/>
+                <circle cx="138" cy="92" r="8" fill="#ff9500"/>
+                <circle cx="222" cy="108" r="8" fill="#9aa7bd"/>
+              </svg>
+              <div class="gv-queue-pill">30 Vardiya Offline Kuyruk</div>
+            </div>
+          </article>
+
+          <article class="g-card card-white">
+            <div class="g-card-copy">
+              <span class="g-label">Otomatik Bulut</span>
+              <h3>6 saniye sonra merkez panelde.</h3>
+            </div>
+            <div class="g-visual gv-cloud">
+              <img src="assets/icon-cloud-3d.jpg" alt="Otomatik bulut kaydı 3B görseli" width="168" height="168">
+              <span class="gv-sync-chip">Canlı Senkron</span>
+            </div>
+          </article>
+        </div>
+      </div>
+      <div class="gallery-wrap carousel-controls">
+        <button type="button" class="carousel-btn" id="carousel-prev" aria-label="Önceki kart" disabled>
+          <svg class="icon" aria-hidden="true"><use href="#i-chev-l"/></svg>
+        </button>
+        <button type="button" class="carousel-btn" id="carousel-next" aria-label="Sonraki kart">
+          <svg class="icon" aria-hidden="true"><use href="#i-chev-r"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- ================= CHAPTER 3: PURE WHITE GLOSSY 3D POSTER ROWS ================= -->
+    <section id="yenilikler" class="gallery-white chapter-space poster-section">
+      <div class="gallery-wrap">
+        <div class="section-intro reveal">
+          <h2 class="section-headline">Öne çıkanlar.</h2>
+          <p class="section-subhead">Saha kuryeleri için sade, kargo şirketleri için ölçülebilir ve güvenilir.</p>
+        </div>
+        <div class="poster-rows reveal">
+          <article class="poster-row">
+            <img class="poster-3d-icon" src="assets/icon-cloud-3d.jpg" alt="Otomatik bulut kaydı 3B ikon" width="112" height="112">
+            <div class="poster-divider" aria-hidden="true"></div>
+            <div>
+              <h3>Otomatik bulut kaydı</h3>
+              <p>Tüm siparişlerin durumunu işaretlediğinde vardiya özetin <strong>6 saniye içinde</strong> buluta gönderilir. İnternet yoksa bağlantı gelince kayıpsız aktarılır.</p>
+            </div>
+          </article>
+          <article class="poster-row">
+            <img class="poster-3d-icon" src="assets/icon-parcel-3d.jpg" alt="Teslimat ve durum onayı 3B ikon" width="112" height="112">
+            <div class="poster-divider" aria-hidden="true"></div>
+            <div>
+              <h3>Eksiksiz Onay &amp; Teslim Edilmedi</h3>
+              <p>Parça adedini doğrulayıp yeşil onayla teslim et. Teslim edilemeyenlerde <em>müşteri istemedi, hasarlı/eksik, adres bulunamadı, kırıldı</em> seç ya da kendin yaz.</p>
+            </div>
+          </article>
+          <article class="poster-row">
+            <img class="poster-3d-icon" src="assets/icon-report-3d.jpg" alt="Gün sonu raporu 3B ikon" width="112" height="112">
+            <div class="poster-divider" aria-hidden="true"></div>
+            <div>
+              <h3>Gün sonu raporu &amp; Bulut Paneli</h3>
+              <p>Teslim edilenleri, parça sayılarını ve teslim edilemeyen siparişleri fiş kodu ve nedeniyle ayrı bir listede tek tıkla kopyala veya merkez panelde izle.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CHAPTER 4: OBSIDIAN PINNED 6-STEP FILM ================= -->
+    <section id="hikaye" class="film-obsidian">
+      <div class="gallery-wrap film-header reveal">
+        <h2 class="section-headline headline-light">Tek bir ekran.<br>Tüm vardiya.</h2>
+        <p class="section-subhead subhead-light">Kaydırdıkça ortadaki iPhone her saha adımını canlı olarak canlandırır.</p>
+      </div>
+
+      <div class="gallery-wrap film-grid">
+        <div class="film-steps">
+          <article class="film-step is-active" data-film-step="0">
+            <span class="step-num">01</span>
+            <h3>Fişleri okut</h3>
+            <p>Kağıt fişleri çek veya galeriden seç. Gemini OCR dağınık metni ve parça adetlerini saniyede listeye dönüştürür.</p>
+          </article>
+          <article class="film-step" data-film-step="1">
+            <span class="step-num">02</span>
+            <h3>Rotanı sırala</h3>
+            <p>Yakından butonuna dokun veya haritadaki pinleri sırayla seç. 2-Opt algoritması gereksiz geri dönüşleri temizler.</p>
+          </article>
+          <article class="film-step" data-film-step="2">
+            <span class="step-num">03</span>
+            <h3>Konumu netleştir</h3>
+            <p>Altı harita servisinde dış kapı numarası karşılaştırılır. Yanlış bina adayı reddedilir, şüpheli pin tek dokunuşla taşınır.</p>
+          </article>
+          <article class="film-step" data-film-step="3">
+            <span class="step-num">04</span>
+            <h3>Müşteriye ulaş</h3>
+            <p>Sipariş kartından ara, hazır mesaj gönder veya navigasyonu başlat. 0850 santral hatları otomatik tanınır.</p>
+          </article>
+          <article class="film-step" data-film-step="4">
+            <span class="step-num">05</span>
+            <h3>Teslimatı onayla</h3>
+            <p>Yeşil onaya dokun ve 6 saniyelik Geri Al güvencesiyle ilerle. Teslim edilemeyenlerde nedeni seç veya kendin yaz.</p>
+          </article>
+          <article class="film-step" data-film-step="5">
+            <span class="step-num">06</span>
+            <h3>Günü kapat</h3>
+            <p>Liste tamamlandığında vardiya özeti otomatik buluta gönderilir. Bağlantı yoksa cihazda güvenle bekler.</p>
+          </article>
+        </div>
+
+        <div class="film-sticky">
+          <div class="film-dots" role="tablist" aria-label="Uygulama adımları">
+            <button type="button" class="is-active" data-film-jump="0" aria-label="Adım 1">1</button>
+            <button type="button" data-film-jump="1" aria-label="Adım 2">2</button>
+            <button type="button" data-film-jump="2" aria-label="Adım 3">3</button>
+            <button type="button" data-film-jump="3" aria-label="Adım 4">4</button>
+            <button type="button" data-film-jump="4" aria-label="Adım 5">5</button>
+            <button type="button" data-film-jump="5" aria-label="Adım 6">6</button>
+          </div>
+          <div class="iphone-device iphone-cinema" id="cinema-iphone" data-step="0" data-app-theme="light">
+            <span class="ant-band a1" aria-hidden="true"></span>
+            <span class="ant-band a2" aria-hidden="true"></span>
+            <span class="ant-band a3" aria-hidden="true"></span>
+            <span class="ant-band a4" aria-hidden="true"></span>
+            <span class="iphone-btn-side b1" aria-hidden="true"></span>
+            <span class="iphone-btn-side b2" aria-hidden="true"></span>
+            <span class="iphone-btn-side b3" aria-hidden="true"></span>
+            <span class="iphone-btn-power" aria-hidden="true"></span>
+            <div class="iphone-bezel">
+              <span class="iphone-speaker" aria-hidden="true"></span>
+              <div class="iphone-screen cinema-screen">
+                <div class="iphone-glare" aria-hidden="true"></div>
+                <div class="ios-status">
+                  <span class="ios-time">10:45</span>
+                  <span class="ios-island" aria-hidden="true"><i class="ios-lens"></i></span>
+                  <span class="ios-indicators" aria-hidden="true"><span class="ios-5g">5G</span><span class="ios-bat"><span></span></span></span>
+                </div>
+
+                <!-- Slide 0: Real "Yeni Sipariş / Sayfa Ekle" AI OCR -->
+                <div class="cinema-slide is-active" data-cinema-slide="0">
+                  <div class="c-sheet-mock">
+                    <div class="c-sheet-head"><strong>Yeni Sipariş / Sayfa Ekle</strong><span class="c-x">×</span></div>
+                    <div class="c-seg4"><span>Tekil Ekle</span><span class="is-on">Fotoğraf</span><span>Harita</span><span>Sayfalar (1)</span></div>
+                    <div class="c-info-box">
+                      <strong>Toplu / Ek Sayfa Fotoğrafı (AI OCR)</strong>
+                      <small>Galeriden 15–18 sayfa fotoğrafı birden seçebilirsiniz. Yükleme özeti sayfaları otomatik atlanır.</small>
+                      <div class="c-sw-row"><span>Mevcut listeyi temizle</span><span class="ios-switch is-on"><i></i></span></div>
+                    </div>
+                    <div class="c-blue-cta">Fotoğraf Seç ve AI ile Oku</div>
+                    <div class="c-ocr-chip">Gemini OCR · Format A &amp; B</div>
+                  </div>
+                </div>
+
+                <!-- Slide 1: 2-Opt Route -->
+                <div class="cinema-slide" data-cinema-slide="1">
+                  <div class="c-app-bar"><img src="assets/app-icon.jpg" width="24" height="24" alt=""><strong>Akıllı Rota</strong><span class="c-blue-pill">2-Opt</span></div>
+                  <div class="c-route-stage">
+                    <svg viewBox="0 0 280 280" aria-label="2-Opt rota önizleme">
+                      <rect width="280" height="280" fill="var(--ka-map-land)"/>
+                      <path d="M-10 110 L290 60 M60 -10 L130 290 M190 -10 L260 290" stroke="var(--ka-road-main)" stroke-width="8"/>
+                      <path class="c-path-messy" d="M50 220 L230 70 L95 75 L220 215 L140 140"/>
+                      <path class="c-path-opt" d="M50 220 L95 75 L140 140 L230 70 L220 215"/>
+                      <circle cx="50" cy="220" r="10" fill="#007aff" stroke="#fff" stroke-width="3"/>
+                      <g class="c-pin" transform="translate(95 75)"><circle r="13" fill="#34c759" stroke="#fff" stroke-width="2.5"/><text y="4">1/4</text></g>
+                      <g class="c-pin" transform="translate(140 140)"><circle r="13" fill="#ff9500" stroke="#fff" stroke-width="2.5"/><text y="4">2/5</text></g>
+                      <g class="c-pin" transform="translate(230 70)"><circle r="13" fill="#ff3b30" stroke="#fff" stroke-width="2.5"/><text y="4">2/6</text></g>
+                      <g class="c-pin" transform="translate(220 215)"><circle r="13" fill="#007aff" stroke="#fff" stroke-width="2.5"/><text y="4">3/1</text></g>
+                    </svg>
+                  </div>
+                  <div class="c-bottom-card">
+                    <strong>Geri dönüşler temizlendi</strong>
+                    <small>Yakından veya Haritada Dokunarak Sırala</small>
+                  </div>
+                </div>
+
+                <!-- Slide 2: Real "Konum & Teslimat" Sheet -->
+                <div class="cinema-slide" data-cinema-slide="2">
+                  <div class="c-sheet-mock">
+                    <div class="c-sheet-head"><strong>Konum &amp; Teslimat · Ah*** Yıl***</strong><span class="c-x">×</span></div>
+                    <div class="c-seg2"><span class="is-on">Konum Düzelt</span><span>Durum / Sil</span></div>
+                    <div class="c-green-box">
+                      <small>WhatsApp / Harita Konumu</small>
+                      <div class="c-link-pill"><span>maps.google.com/?q=41.0...</span><b>Yapıştır</b></div>
+                      <div class="c-mint-cta">Konuma Taşı</div>
+                    </div>
+                    <div class="c-raw-box"><small>FİŞ (EK-2)</small><span>İstiklal Caddesi No: **, Beyoğlu</span></div>
+                    <div class="c-duo-cta"><span>Adresten Ara</span><span class="is-blue">Haritadan Seç</span></div>
+                    <div class="c-blue-cta">Adresi Onayla</div>
+                  </div>
+                </div>
+
+                <!-- Slide 3: Real "Mesaj Gönder" & "Yol Tarifi" -->
+                <div class="cinema-slide" data-cinema-slide="3">
+                  <div class="c-sheet-mock">
+                    <div class="c-sheet-head"><strong>Mesaj Gönder</strong><span class="c-x">×</span></div>
+                    <div class="c-seg2"><span class="is-on is-wa">WhatsApp</span><span>SMS</span></div>
+                    <div class="c-tpl-row"><i class="is-green"></i><div><strong>Konum Atar mısınız?</strong><small>Teslimat için yolda, konum paylaş...</small></div></div>
+                    <div class="c-tpl-row"><i class="is-blue"></i><div><strong>Adreste misiniz?</strong><small>Siparişinizi getiriyoruz...</small></div></div>
+                    <div class="c-tpl-row"><i class="is-amber"></i><div><strong>Size Ulaşamadık</strong><small>Adresinize geldik / aradık...</small></div></div>
+                    <div class="c-navi-mini"><span>Yandex Navi</span><span>Google Maps</span></div>
+                  </div>
+                </div>
+
+                <!-- Slide 4: Confirm -->
+                <div class="cinema-slide" data-cinema-slide="4">
+                  <div class="c-app-bar"><img src="assets/app-icon.jpg" width="24" height="24" alt=""><strong>Durum Onayı</strong><span class="c-green-pill">6 sn Geri Al</span></div>
+                  <div class="c-confirm-stack">
+                    <div class="c-done-banner">✓ Teslim Edildi · 2/2 Parça</div>
+                    <div class="c-reason-grid">
+                      <span>Evde yok</span>
+                      <span>Telefon açmadı</span>
+                      <span class="is-red">Müşteri istemedi</span>
+                      <span class="is-red">Hasarlı / eksik</span>
+                      <span class="is-red">Adres bulunamadı</span>
+                      <span class="is-red">Kırıldı</span>
+                    </div>
+                    <div class="c-undo-mock"><span>Kaydedildi</span><b>6 sn</b><em>Geri Al</em></div>
+                  </div>
+                </div>
+
+                <!-- Slide 5: Cloud Summary -->
+                <div class="cinema-slide" data-cinema-slide="5">
+                  <div class="c-app-bar"><img src="assets/app-icon.jpg" width="24" height="24" alt=""><strong>Gün Sonu Özeti</strong><span class="c-green-pill">Bulutta</span></div>
+                  <div class="c-summary-stack">
+                    <div class="c-sum-kpis">
+                      <div><strong>24</strong><small>Teslimat</small></div>
+                      <div><strong>41</strong><small>Parça</small></div>
+                      <div><strong>2</strong><small>Takip</small></div>
+                    </div>
+                    <div class="c-sync-bar">
+                      <svg class="icon"><use href="#i-cloud"/></svg>
+                      <div><strong>Otomatik Bulut Kaydı</strong><small>İnternet yoksa 30 vardiyalık kuyrukta saklanır</small></div>
+                    </div>
+                    <div class="c-copy-btn">Raporu Kopyala &amp; Paylaş</div>
+                  </div>
+                </div>
+
+                <div class="ios-home-bar" aria-hidden="true"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CHAPTER 5: PURE WHITE 12-COL APPLE BENTO GRID ================= -->
+    <section id="bento" class="gallery-white chapter-space">
+      <div class="gallery-wrap">
+        <div class="section-intro reveal">
+          <h2 class="section-headline">Mühendislik detaylarda gizli.</h2>
+          <p class="section-subhead">Uygulamadaki gerçek 2-Opt, adres temizleme ve kapı doğrulama motorlarını doğrudan tarayıcında dene.</p>
+        </div>
+
+        <div class="bento-grid reveal">
+          <article class="bento-tile bento-7 bento-tonal">
+            <div class="bento-head">
+              <div>
+                <span class="bento-kicker">2-Opt Rota Motoru</span>
+                <h3>Haritaya dokun. Rotayı optimize et.</h3>
+              </div>
+              <div class="lab-stats">
+                <div><span>İlk</span><strong id="metric-initial-km">— km</strong></div>
+                <div><span>Yeni</span><strong id="metric-optimized-km">— km</strong></div>
+                <div><span>Kazanç</span><strong id="metric-saved-pct">— %</strong></div>
+                <div><span>Durak</span><strong id="metric-stop-count">8</strong></div>
+              </div>
+            </div>
+            <div class="lab-map-stage">
+              <svg id="hero-map-svg" viewBox="0 0 640 360" role="img" aria-label="İnteraktif 2-Opt rota haritası">
+                <defs>
+                  <pattern id="lab-grid" width="32" height="32" patternUnits="userSpaceOnUse">
+                    <path d="M0 32V0H32" fill="none" stroke="currentColor" opacity=".06"/>
+                  </pattern>
+                </defs>
+                <rect width="640" height="360" fill="var(--ka-map-land)"/>
+                <rect width="640" height="360" fill="url(#lab-grid)"/>
+                <path d="M0 24 L110 0 L135 90 L0 120Z" fill="var(--ka-map-park)"/>
+                <path d="M490 250 L640 205 L640 360 L515 360Z" fill="var(--ka-map-park)"/>
+                <path d="M350 -10 C320 90 440 150 400 250 S340 340 370 375" fill="none" stroke="var(--ka-map-sea)" stroke-width="40" opacity=".45"/>
+                <g stroke="var(--ka-road-main)" stroke-width="10" stroke-linecap="round">
+                  <path d="M-15 160 L655 75"/><path d="M-10 300 L655 215"/>
+                  <path d="M125 -10 L215 370"/><path d="M475 -10 L555 370"/>
+                </g>
+                <g id="hero-route-layer"></g>
+                <g id="hero-pins-layer"></g>
+              </svg>
+              <div id="tap-sort-banner" role="status" hidden>Duraklara istediğin sırayla dokun.</div>
+              <div id="hero-pin-tooltip" role="tooltip" hidden></div>
+            </div>
+            <div class="lab-toolbar">
+              <button type="button" id="btn-optimize-route" class="pill-cta"><svg class="icon"><use href="#i-route"/></svg> 2-Opt ile Optimize Et</button>
+              <button type="button" id="btn-shuffle-route" class="pill-soft"><svg class="icon"><use href="#i-shuffle"/></svg> Karıştır</button>
+              <button type="button" id="btn-toggle-tap-sort" class="pill-soft" aria-pressed="false"><svg class="icon"><use href="#i-tap"/></svg> Elle Sırala</button>
+              <button type="button" id="btn-reset-route" class="pill-soft pill-icon" aria-label="Rotayı sıfırla"><svg class="icon"><use href="#i-reset"/></svg></button>
+            </div>
+          </article>
+
+          <article class="bento-tile bento-5 bento-dark">
+            <span class="bento-kicker kicker-blue">Kapı No Doğrulama</span>
+            <h3>Yanlış binaya geçit yok.</h3>
+            <p class="bento-desc">Dış kapı numarası harita adayıyla birebir eşleşmiyorsa reddedilir; daire ve kat ifadeleri ayrıştırılır.</p>
+            <div class="door-inputs">
+              <label>Fişteki Adres<input id="door-expected-input" value="No: 12/A Kat:3 Daire:5" maxlength="120" autocomplete="off"></label>
+              <label>Harita Adayı<input id="door-candidate-input" value="012 A" maxlength="60" autocomplete="off"></label>
+            </div>
+            <button type="button" class="pill-cta pill-full" id="btn-compare-door">Karşılaştır</button>
+            <div class="lab-chips lab-chips-dark">
+              <button type="button" data-door-exp="No: 12/A Kat:3 Daire:5" data-door-cand="012 A">12/A ≡ 012 A</button>
+              <button type="button" data-door-exp="No: 12 Daire:5" data-door-cand="No: 120">12 ≠ 120</button>
+              <button type="button" data-door-exp="No: 12-14" data-door-cand="1214">12-14 ≠ 1214</button>
+              <button type="button" data-door-exp="B Blok Daire:7 No:9" data-door-cand="9">İç kapı yoksay</button>
+            </div>
+            <div id="door-lab-result" class="door-result is-match" role="status" aria-live="polite">
+              <strong id="door-lab-verdict">Bina Girişi Doğrulandı (building_verified)</strong>
+              <span id="door-lab-detail">Beklenen: 12A · Aday: 12A</span>
+            </div>
+          </article>
+
+          <article class="bento-tile bento-6 bento-tonal">
+            <span class="bento-kicker">Türkçe Adres Temizleyici</span>
+            <h3>Kelime uydurmaz. Sadece düzeltir.</h3>
+            <p class="bento-desc">Tekrar eden mahalle adlarını siler, bitişik sokak/no/kat/daire ifadelerini güvenle ayırır.</p>
+            <div class="lab-input-row">
+              <input id="address-test-input" value="ÖrnekMah.Mah. 104.sokak no:12kat:3daire8" maxlength="400" autocomplete="off" aria-label="Test adresi">
+              <button type="button" class="pill-cta" id="btn-test-address">Temizle</button>
+            </div>
+            <div class="lab-chips">
+              <button type="button" data-address-example="ÖrnekMah.Mah. GülSk.No:8D:2">Bitişik metin</button>
+              <button type="button" data-address-example="Çınar Mah. çınar mahallesi Lale Sok. No:5">Mahalle tekrarı</button>
+              <button type="button" data-address-example="Kuzey Mah. 12. Sokak Merkez">Eksik numara</button>
+            </div>
+            <div class="lab-output" aria-live="polite">
+              <small>Temizlenmiş çıktı (KVKK güvenli)</small>
+              <output id="address-test-output">Örnek Mah. 104. Sokak No:12 Kat:3 Daire:8</output>
+              <div id="address-test-fixes" class="lab-fixes"></div>
+            </div>
+          </article>
+
+          <article class="bento-tile bento-6 bento-tonal">
+            <span class="bento-kicker">Teknik Güvence</span>
+            <h3>Sahaya hazır mimari.</h3>
+            <div class="trust-grid">
+              <div><strong>APK + PWA</strong><small>Capacitor 8 Android ve çevrimdışı Web uygulaması</small></div>
+              <div><strong>6 Sağlayıcı</strong><small>Yandex, Google, TomTom, ArcGIS, Photon, OSM</small></div>
+              <div><strong>300/300</strong><small>Otomatik birim, OCR ve ağ dayanıklılık testi</small></div>
+              <div><strong>30 Vardiya</strong><small>İnternet kesildiğinde yerel offline senkron kuyruğu</small></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CHAPTER 6: CHARCOAL MACBOOK PRO LIVE ADMIN PANEL ================= -->
+    <section id="panel" class="panel-charcoal chapter-space">
+      <div class="gallery-wrap">
+        <div class="section-intro reveal">
+          <h2 class="section-headline headline-light">Kurye teslim eder.<br>Merkez anında görür.</h2>
+          <p class="section-subhead subhead-light">Sayfanın başındaki iPhone’da yeşil onaya dokunduğunda bu MacBook paneli canlı güncellenir.</p>
+        </div>
+
+        <div class="macbook-wrap reveal">
+          <div class="macbook-lid">
+            <div class="macbook-notch" aria-hidden="true"></div>
+            <div class="macbook-screen">
+              <div class="mac-chrome">
+                <span class="mac-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span class="mac-url"><svg class="icon"><use href="#i-lock"/></svg> KVKK Uyumlu Canlı Demo Oturumu</span>
+                <span class="sync-pill is-ok" id="admin-sync-badge">Canlı Senkron</span>
+              </div>
+              <div class="mac-body">
+                <div class="mac-head">
+                  <h3>Bulut Yönetici Paneli</h3>
+                  <div class="mac-filters" id="admin-filter-group" role="group" aria-label="Kurye filtresi">
+                    <button type="button" data-courier="all" aria-pressed="true">Tümü</button>
+                    <button type="button" data-courier="Kurye-01" aria-pressed="false">Kurye-01 (Canlı)</button>
+                    <button type="button" data-courier="Kurye-02" aria-pressed="false">Kurye-02</button>
+                  </div>
+                </div>
+                <div class="mac-kpis">
+                  <div><small>Vardiya</small><strong id="kpi-shifts">2</strong></div>
+                  <div><small>Teslim Edildi</small><strong id="kpi-delivered">14</strong></div>
+                  <div><small>Teslim Edilemedi</small><strong id="kpi-not-delivered">1</strong></div>
+                  <div><small>Ulaşılamadı</small><strong id="kpi-unreachable">2</strong></div>
+                </div>
+                <div class="mac-tables">
+                  <div class="table-box">
+                    <h4>Vardiya Geçmişi</h4>
+                    <table>
+                      <thead><tr><th>Tarih</th><th>Kurye</th><th>Teslim</th><th>Edilemedi</th><th>Ulaş.</th></tr></thead>
+                      <tbody id="admin-shifts-body"></tbody>
+                    </table>
+                  </div>
+                  <div class="table-box">
+                    <h4>Takip Bekleyen Gönderiler</h4>
+                    <table>
+                      <thead><tr><th>Kurye</th><th>Fiş</th><th>Alıcı</th><th>Durum</th><th>Neden</th></tr></thead>
+                      <tbody id="admin-issues-body"></tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="macbook-base" aria-hidden="true"><div class="macbook-lip"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CHAPTER 7: ROI SIMULATOR & ELECTRIC-BLUE CLOSING CTA ================= -->
+    <section id="hesapla" class="gallery-light chapter-space">
+      <div class="gallery-wrap">
+        <div class="section-intro reveal">
+          <h2 class="section-headline">Ay sonunda ne değişir?</h2>
+          <p class="section-subhead">Kendi filo varsayımlarını gir; tüm hesaplamalar tarayıcında yapılır.</p>
+        </div>
+        <div class="roi-grid reveal">
+          <div class="roi-card">
+            <label>Kurye sayısı <span id="roi-couriers-val">5</span><input type="range" id="roi-couriers" min="1" max="50" value="5"></label>
+            <label>Kurye başına günlük durak <span id="roi-stops-val">40</span><input type="range" id="roi-stops" min="10" max="120" value="40"></label>
+            <label>Durak başına kazanç <span id="roi-seconds-val">45 sn</span><input type="range" id="roi-seconds" min="15" max="90" value="45"></label>
+            <label>Günlük ortalama yol <span id="roi-km-val">100 km</span><input type="range" id="roi-km" min="20" max="250" value="100"></label>
+            <label>Rota kısalma varsayımı <span id="roi-reduction-val">%12</span><input type="range" id="roi-reduction" min="0" max="25" value="12"></label>
+            <label>Km başı yakıt gideri <span id="roi-cost-val">5 ₺</span><input type="range" id="roi-cost" min="2" max="15" value="5"></label>
+          </div>
+          <div class="roi-card">
+            <div class="roi-cards">
+              <div><svg class="icon"><use href="#i-clock"/></svg><small>Aylık süre</small><strong id="roi-hours-saved">65 sa.</strong></div>
+              <div><svg class="icon"><use href="#i-route"/></svg><small>Aylık yol farkı</small><strong id="roi-km-saved">1.560 km</strong></div>
+              <div><svg class="icon"><use href="#i-fuel"/></svg><small>Aylık yakıt</small><strong id="roi-fuel-saved">7.800 ₺</strong></div>
+              <div class="roi-highlight"><svg class="icon"><use href="#i-fuel"/></svg><small>Yıllık yakıt etkisi</small><strong id="roi-yearly-saved">93.600 ₺</strong></div>
+            </div>
+            <div class="roi-bars">
+              <div class="bar-row"><span>Mevcut rota</span><b id="roi-bar-current-label">13.000 km / ay</b></div>
+              <div class="bar-track"><div id="roi-bar-current" class="bar-fill muted"></div></div>
+              <div class="bar-row"><span>Optimize rota</span><b id="roi-bar-optimized-label">11.440 km / ay</b></div>
+              <div class="bar-track"><div id="roi-bar-optimized" class="bar-fill blue"></div></div>
+            </div>
+            <small class="roi-note">Tüm değerler seçtiğiniz varsayımlarla hesaplanır; gerçek sonuçlar saha yoğunluğuna göre değişir.</small>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="gallery-white closing-section">
+      <div class="gallery-wrap">
+        <div class="cta-banner reveal">
+          <img src="assets/app-icon.jpg" width="68" height="68" alt="Kargo Asistanı uygulama ikonu">
+          <h2>Ekibinle tanıştırmaya hazır mısın?</h2>
+          <p>Genel kargo, e-ticaret kolisi veya çok parçalı saha dağıtımı — Android APK &amp; Web PWA.</p>
+          <button type="button" class="btn-white" id="btn-open-demo-footer">Demo Talep Et <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="apple-footer">
+    <div class="gallery-wrap footer-inner">
+      <span>Kargo Asistanı</span>
+      <small>KVKK uyumlu maskelenmiş örnek veri · Sıfır dış izleyici</small>
+      <a href="https://github.com/Cedy28" target="_blank" rel="noopener noreferrer" class="apple-link">GitHub <svg class="icon" aria-hidden="true"><use href="#i-chev-r"/></svg></a>
+      <a href="#hero" class="apple-link">Başa dön <svg class="icon" aria-hidden="true"><use href="#i-chev-r"/></svg></a>
+    </div>
+  </footer>
+
+  <div id="global-toast" role="status" aria-live="polite" hidden></div>
+
+  <div id="demo-modal" role="dialog" aria-modal="true" aria-labelledby="demo-title" hidden>
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 id="demo-title">Demo Talep Et</h2>
+        <button type="button" class="nav-icon-btn" id="btn-close-demo" aria-label="Kapat"><svg class="icon"><use href="#i-close"/></svg></button>
+      </div>
+      <form id="demo-form">
+        <label>Ad soyad<input id="demo-name" required maxlength="80" autocomplete="name"></label>
+        <label>Şirket<input id="demo-company" required maxlength="120" autocomplete="organization"></label>
+        <label>Kurye sayısı<input id="demo-fleet" type="number" min="1" required></label>
+        <label>E-posta veya telefon<input id="demo-contact" required maxlength="150"></label>
+        <p id="demo-form-feedback" role="status">Bu form önizleme modundadır; bilgiler tarayıcınızdan dışarı gönderilmez.</p>
+        <button type="submit" class="pill-cta pill-full">Talebi Önizle</button>
+      </form>
+    </div>
+  </div>
+</body>
+</html>
